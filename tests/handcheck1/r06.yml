@@ -1,0 +1,2 @@
+on: {workflow_call: {inputs: {a: {type: string}}}}
+jobs: {b: {runs-on: x, steps: [{name: scan, run: "FAILED=0\nfor t in a; do\n  trivy image --exit-code 1 --ignore-unfixed \\\n    --severity CRITICAL,HIGH \"x:${t}\" || FAILED=1\ndone\nexit $FAILED\n"}]}}

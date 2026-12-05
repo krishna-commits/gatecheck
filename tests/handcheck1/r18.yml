@@ -1,0 +1,2 @@
+on: {pull_request: {branches: [main]}}
+jobs: {a: {runs-on: x, steps: [{name: Scan Debian closure, run: "set -euo pipefail\ntrivy sbom --exit-code 0 --severity HIGH,CRITICAL \\\n  --list-all-pkgs --format json --output /tmp/s.json \\\n  /tmp/x.cdx.json\ngo run ./tools/cmd/ci diagnostics-scan\ntrivy image --exit-code 1 --severity HIGH,CRITICAL emisar/admin:ci\n"}]}}

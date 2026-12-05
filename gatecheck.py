@@ -48,8 +48,15 @@ DEFAULT_BLOCKS = {
 }
 
 GATING_EVENTS = {"push", "pull_request", "pull_request_target", "merge_group"}
-SUPPRESS_RUN = re.compile(r"(\|\|\s*(true|:|exit\s+0)\b|;\s*exit\s+0\b|set\s+\+e\b)")
+SUPPRESS_RUN = re.compile(r"(\|\|\s*(true|:|exit\s+0|echo)\b|;\s*exit\s+0\b|set\s+\+e\b)")
+TRIVY_CMD = re.compile(r"\btrivy\s+(image|fs|filesystem|repo|repository|config|sbom|k8s|rootfs|vm)\b", re.I)
+TRIVY_NOT_GATE_CMD = re.compile(r"(--format[ =](cyclonedx|spdx|spdx-json|github)\b|--scanners[ =]license\b|--download-db-only|--download-java-db-only)", re.I)
 EXPR = re.compile(r"\$\{\{")
+# GitHub only runs .yml/.yaml files placed directly in .github/workflows/
+ACTIVE_WF = re.compile(r"(^|/)\.github/workflows/[^/]+\.ya?ml$")
+SKIP_REPO = re.compile(r"(demo|example|sample|test|template|tutorial|workshop|course|goof|vulnerable|insecure|ctf|honeypot)", re.I)
+# Trivy runs that produce SBOMs / licence reports are not vulnerability gates
+NOT_GATE = re.compile(r"(--format[ =](cyclonedx|spdx|spdx-json|github)|format:\s*['\"]?(cyclonedx|spdx|spdx-json|github)|--scanners[ =]license|scanners:\s*['\"]?license|--download-db-only|--download-java-db-only)", re.I)
 
 
 def truthy(v):
@@ -57,6 +64,8 @@ def truthy(v):
 
 
 def get_events(doc):
+    """Return the set of trigger names. A push filtered to tags only is renamed
+    'push(tags)': it runs at release time, after merge, so it cannot stop a change."""
     # PyYAML (YAML 1.1) reads the key `on` as boolean True
     on = doc.get("on", doc.get(True))
     if on is None:
@@ -66,13 +75,24 @@ def get_events(doc):
     if isinstance(on, list):
         return {str(e) for e in on}
     if isinstance(on, dict):
-        return {str(k) for k in on.keys()}
+        ev = set()
+        for k, v in on.items():
+            k = str(k)
+            if k == "push" and isinstance(v, dict) and ("tags" in v or "tags-ignore" in v) \
+                    and not ("branches" in v or "branches-ignore" in v):
+                ev.add("push(tags)")
+            else:
+                ev.add(k)
+        return ev
     return set()
 
 
 def identify(step):
     uses = str(step.get("uses", "") or "")
     run = str(step.get("run", "") or "")
+    # installers and setup steps are not scans
+    if re.search(r"^(snyk/actions/setup|aquasecurity/setup-trivy|anchore/sbom-action/download-grype)", uses, re.I):
+        return None, None
     for name, u_re, r_re in TOOLS:
         if uses and re.search(u_re, uses, re.I):
             return name, "uses"
@@ -81,14 +101,51 @@ def identify(step):
     return None, None
 
 
+def trivy_run_commands(run):
+    """Split a run block into individual trivy invocations (joining '\\' continuations)."""
+    text = re.sub(r"\\\s*\n", " ", run)
+    cmds = []
+    for line in text.splitlines():
+        for m in TRIVY_CMD.finditer(line):
+            cmds.append(line[m.start():])
+    return cmds
+
+
+def classify_trivy_cmd(cmd):
+    if TRIVY_NOT_GATE_CMD.search(cmd):
+        return None
+    if SUPPRESS_RUN.search(cmd):
+        return ("Advisory", "trivy failure suppressed (|| true / || echo)", False)
+    m = re.search(r"--exit-code[ =](\S+)", cmd)
+    if not m:
+        return ("Advisory", "trivy CLI without --exit-code (default 0)", True)
+    if m.group(1).strip("'\"") == "0":
+        return ("Advisory", "--exit-code 0", False)
+    if re.search(r"--severity[ =]['\"]?CRITICAL['\"]?(\s|$)", cmd):
+        return ("Weakened", "blocks on CRITICAL only", False)
+    if "--ignore-unfixed" in cmd:
+        return ("Weakened", "--ignore-unfixed", False)
+    return ("Blocking", "--exit-code non-zero", False)
+
+
+RANK = {"Blocking": 0, "Weakened": 1, "Advisory": 2}
+
+
 def classify_step(tool, how, step, job, events):
     """Return (class, reason, relies_on_default)."""
     w = step.get("with", {}) or {}
     run = str(step.get("run", "") or "")
     args = " ".join(str(w.get(k, "")) for k in ("args", "extra_args", "command", "scanArgs")) + " " + run
 
-    if not (events & GATING_EVENTS):
-        return "Unenforceable", "only runs on " + (",".join(sorted(events)) or "unknown events"), False
+    trivy_cmd_result = None
+    if tool == "Trivy":
+        if how == "uses" and NOT_GATE.search(json.dumps(w)):
+            return "Not a gate", "SBOM / licence / report generation", False
+        if how == "run":
+            results = [r for r in (classify_trivy_cmd(c) for c in trivy_run_commands(run)) if r]
+            if not results:
+                return "Not a gate", "SBOM / licence / DB download / report only", False
+            trivy_cmd_result = min(results, key=lambda r: RANK[r[0]])   # the strongest gate in the step
     for scope, obj in (("step", step), ("job", job)):
         coe = obj.get("continue-on-error")
         if coe is not None:
@@ -96,8 +153,16 @@ def classify_step(tool, how, step, job, events):
                 return "Unknown", f"{scope} continue-on-error is an expression", False
             if truthy(coe):
                 return "Advisory", f"{scope} continue-on-error: true", False
-    if how == "run" and SUPPRESS_RUN.search(run):
+    if how == "run" and tool != "Trivy" and SUPPRESS_RUN.search(run):
         return "Advisory", "failure suppressed in run command", False
+    if trivy_cmd_result and trivy_cmd_result[0] == "Advisory" and not trivy_cmd_result[2]:
+        return trivy_cmd_result          # explicitly suppressed / exit-code 0: never blocks, whatever the trigger
+    if not (events & GATING_EVENTS):
+        if "workflow_call" in events:
+            return "Unknown", "reusable workflow: enforcement depends on the caller", False
+        if "push(tags)" in events:
+            return "Unenforceable", "release/tag push only: cannot stop a merge", False
+        return "Unenforceable", "only runs on " + (",".join(sorted(events)) or "unknown events"), False
 
     if tool == "CodeQL":
         return "Unknown", "enforced by repository rules, not the YAML", False
@@ -105,6 +170,8 @@ def classify_step(tool, how, step, job, events):
     if tool == "Trivy":
         if how == "uses":
             ec = w.get("exit-code")
+            if ec is None and (w.get("trivy-config") or w.get("trivyConfig")):
+                return "Unknown", "exit-code not set here but a trivy config file is used", False
             if ec is None:
                 return "Advisory", "exit-code not set (default 0)", True
             if EXPR.search(str(ec)):
@@ -117,22 +184,20 @@ def classify_step(tool, how, step, job, events):
             if truthy(w.get("ignore-unfixed", False)):
                 return "Weakened", "ignore-unfixed: true", False
             return "Blocking", "exit-code set non-zero", False
-        m = re.search(r"--exit-code[ =](\S+)", run)
-        if not m:
-            return "Advisory", "trivy CLI without --exit-code (default 0)", True
-        if m.group(1) == "0":
-            return "Advisory", "--exit-code 0", False
-        if re.search(r"--severity[ =]CRITICAL(\s|$)", run):
-            return "Weakened", "blocks on CRITICAL only", False
-        if "--ignore-unfixed" in run:
-            return "Weakened", "--ignore-unfixed", False
-        return "Blocking", "--exit-code non-zero", False
+        return trivy_cmd_result
 
     if tool == "Grype":
         fb = w.get("fail-build")
         if fb is None and how == "uses":
+            ref = str(step.get("uses", "")).split("@")[-1].lower()
+            if re.match(r"v?1(\.|$)", ref):
+                return "Advisory", "scan-action v1: fail-build default false", True
+            if re.match(r"v?2(\.|$)", ref):
+                return "Unknown", "scan-action v2: check fail-build default for this version", True
+            if truthy(w.get("only-fixed", False)):
+                return "Weakened", "fail-build default true, but only-fixed: true", True
             cls = "Blocking" if DEFAULT_BLOCKS["Grype"] else "Advisory"
-            return cls, "fail-build not set (default)", True
+            return cls, "fail-build not set (default true since v3, cutoff medium)", True
         if how == "run":
             if re.search(r"--fail-on[ =](\w+)", run):
                 sev = re.search(r"--fail-on[ =](\w+)", run).group(1).lower()
@@ -144,6 +209,8 @@ def classify_step(tool, how, step, job, events):
             return "Advisory", "fail-build: false", False
         if str(w.get("severity-cutoff", "")).lower() == "critical":
             return "Weakened", "severity-cutoff: critical", False
+        if truthy(w.get("only-fixed", False)):
+            return "Weakened", "only-fixed: true", False
         return "Blocking", "fail-build: true", False
 
     if tool == "Checkov":
@@ -175,7 +242,9 @@ def classify_step(tool, how, step, job, events):
             return "Blocking", "quality gate action", False
         if re.search(r"sonar\.qualitygate\.wait\s*=\s*true", args, re.I):
             return "Blocking", "sonar.qualitygate.wait=true", False
-        return "Advisory", "quality gate not awaited", True
+        # The SonarCloud/SonarQube app can post a quality-gate check that branch
+        # protection may require - that is outside the YAML, like CodeQL.
+        return "Unknown", "quality gate not awaited in YAML (may be enforced by a required check)", True
 
     return "Unknown", "no rule", False
 
@@ -243,7 +312,7 @@ def collect(out, per_tool, min_stars, months):
                "bridgecrewio/checkov-action", "snyk/actions", "semgrep ci",
                "SonarSource/sonarcloud-github-action", "trivy image --exit-code"]
     cutoff = time.time() - months * 30 * 86400
-    skip_name = re.compile(r"(demo|example|sample|test|template|tutorial|workshop|course)", re.I)
+    skip_name = SKIP_REPO
     for q in queries:
         got, page = 0, 1
         print(f"query: {q}", file=sys.stderr)
@@ -255,6 +324,8 @@ def collect(out, per_tool, min_stars, months):
                 break
             for it in items:
                 repo = it["repository"]["full_name"]
+                if not ACTIVE_WF.search(it["path"]):
+                    continue
                 key = f"{repo.replace('/', '__')}__{it['path'].replace('/', '__')}"
                 if key in seen or skip_name.search(repo):
                     continue
@@ -292,7 +363,8 @@ def report(rows, out_csv):
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    steps = [r for r in rows if r["cls"] != "ParseError"]
+    notgate = sum(1 for r in rows if r["cls"] == "Not a gate")
+    steps = [r for r in rows if r["cls"] not in ("ParseError", "Not a gate")]
     classes = ["Blocking", "Weakened", "Advisory", "Unenforceable", "Unknown"]
     by_tool = defaultdict(Counter)
     for r in steps:
@@ -307,6 +379,18 @@ def report(rows, out_csv):
         print(f"{tool:10}" + "".join(f"{c[k]:>8} ({100*c[k]/n:3.0f}%)" for k in classes) + f"{n:>7}")
     n = sum(total.values()) or 1
     print(f"{'ALL':10}" + "".join(f"{total[k]:>8} ({100*total[k]/n:3.0f}%)" for k in classes) + f"{n:>7}")
+    # workflow level: does each workflow have at least one blocking step per tool?
+    wf = defaultdict(set)
+    for r in steps:
+        wf[(r["repo"], r["path"], r["tool"])].add(r["cls"])
+    print("\nWorkflow level (a workflow counts as gated if ANY step of that tool is Blocking or Weakened):")
+    per = defaultdict(Counter)
+    for (_, _, tool), cls in wf.items():
+        per[tool]["gated" if cls & {"Blocking", "Weakened"} else "never blocks" if cls <= {"Advisory", "Unenforceable"} else "unclear"] += 1
+    for tool in sorted(per):
+        c, n = per[tool], sum(per[tool].values())
+        print(f"  {tool:10} {n:4} workflows: gated {c['gated']} ({100*c['gated']/n:.0f}%), never blocks {c['never blocks']} ({100*c['never blocks']/n:.0f}%), unclear {c['unclear']}")
+    print(f"\n{notgate} Trivy steps were SBOM/licence/report generation and are excluded from the tables.")
     nd = sum(1 for r in steps if r["default"])
     print(f"\n{nd} steps were classified from a default value - check DEFAULT_BLOCKS before quoting numbers.")
     print(f"Per-step results written to {out_csv}")
@@ -329,10 +413,13 @@ def main():
     if a.cmd == "collect":
         collect(a.out, a.per_tool, a.min_stars, a.months)
         return
-    rows = []
+    rows, skipped = [], 0
     if a.data:
         with open(os.path.join(a.data, "manifest.csv")) as f:
             for m in csv.DictReader(f):
+                if not ACTIVE_WF.search(m["path"]) or SKIP_REPO.search(m["repo"]):
+                    skipped += 1
+                    continue
                 with open(os.path.join(a.data, "workflows", m["file"]), errors="replace") as wf:
                     rows += analyse_workflow(wf.read(), dict(repo=m["repo"], path=m["path"], sha=m["sha"], stars=m["stars"]))
     elif a.local:
@@ -344,6 +431,8 @@ def main():
                         rows += analyse_workflow(wf.read(), dict(repo="local", path=p, sha="", stars=""))
     else:
         sys.exit("Give --data or --local")
+    if skipped:
+        print(f"Skipped {skipped} files that GitHub never runs (.disabled, .bak, .md, no extension, subfolders) or demo/vulnerable repos.")
     report(rows, a.csv)
 
 

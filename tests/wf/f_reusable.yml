@@ -1,0 +1,7 @@
+on: workflow_call
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: trivy image --exit-code 1 app
+      - run: trivy image --format cyclonedx --output sbom.json app

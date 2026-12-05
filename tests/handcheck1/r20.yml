@@ -1,0 +1,2 @@
+on: {push: {tags: ["*"]}, workflow_dispatch: null, workflow_run: {branches: [master], types: [completed], workflows: [CI]}}
+jobs: {build: {runs-on: x, steps: [{name: Trivy image scan, run: "trivy image --exit-code 1 --severity HIGH,CRITICAL \\\n  --ignore-unfixed --vex openvex.json \"${IMG}\"\n"}]}}

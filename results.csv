@@ -1,0 +1,159 @@
+repo,path,sha,stars,tool,how,job,step,cls,reason,default
+minio/sio,.github/workflows/go.yml,e1fddaac73108d378e89df17f4c3e2b53e5122c8,395,Trivy,uses,security,Run Trivy vulnerability scanner,Advisory,exit-code not set (default 0),yes
+naruyaizumi/liora,.github/workflows/ci.yml,a6147a86697f56fdf87ead43a5bf64dc9729ca53,108,Trivy,uses,trivy-scan,Run Trivy vulnerability scanner (Filesystem),Advisory,exit-code: 0,
+naruyaizumi/liora,.github/workflows/ci.yml,a6147a86697f56fdf87ead43a5bf64dc9729ca53,108,Trivy,uses,trivy-scan,Run Trivy vulnerability scanner (Config files),Advisory,exit-code: 0,
+naruyaizumi/liora,.github/workflows/ci.yml,a6147a86697f56fdf87ead43a5bf64dc9729ca53,108,CodeQL,uses,codeql,Perform CodeQL Analysis,Unknown,"enforced by repository rules, not the YAML",
+keitaroinc/docker-ckan,.github/workflows/ci.yml,a5572ec4b22d765c2057f2fe0e8c75d5e9c96620,78,Trivy,uses,security_scan,Run Trivy on image ${{ matrix.version }},Advisory,exit-code not set (default 0),yes
+cloudfoundry/cli,.github/workflows/check-cves.yml,55d4556c17911892242393c3119c135fbde281cd,1944,Grype,uses,check-cves,Scan current project,Blocking,"fail-build not set (default true since v3, cutoff medium)",yes
+polius/FileSync,.github/workflows/scan.yml,8ec219befd2d4c64d0bd60cca5173acd1df9fd69,1947,Grype,uses,scan,Scan,Unenforceable,"only runs on schedule,workflow_dispatch",
+Xpra-org/xpra,.github/workflows/sbom.yml,a994e9fe90842362760f02a7450993be6a8735a9,3100,Grype,uses,scan,Scan,Advisory,fail-build: false,
+kool-dev/kool,.github/workflows/scan.yml,12d7a25e179a3115720372ad5c4c02ec23d5b1a0,725,Grype,uses,grype,Scan image,Blocking,fail-build: true,
+Erikvl87/docker-languagetool,.github/workflows/scan.yml,ec0f69a20e4be6bffe814e1fb2cc39b50e31d130,733,Grype,uses,build,Scan image packages (report),Advisory,fail-build: false,
+Erikvl87/docker-languagetool,.github/workflows/scan.yml,ec0f69a20e4be6bffe814e1fb2cc39b50e31d130,733,Grype,uses,build,Scan LanguageTool distribution (report),Advisory,fail-build: false,
+Erikvl87/docker-languagetool,.github/workflows/scan.yml,ec0f69a20e4be6bffe814e1fb2cc39b50e31d130,733,Grype,uses,build,Fail on fixable HIGH or CRITICAL,Weakened,only-fixed: true,
+Erikvl87/docker-languagetool,.github/workflows/scan.yml,ec0f69a20e4be6bffe814e1fb2cc39b50e31d130,733,Grype,uses,published,Scan image packages,Advisory,fail-build: false,
+Erikvl87/docker-languagetool,.github/workflows/scan.yml,ec0f69a20e4be6bffe814e1fb2cc39b50e31d130,733,Grype,uses,published,Scan LanguageTool distribution,Advisory,fail-build: false,
+shenxn/protonmail-bridge-docker,.github/workflows/deb.yaml,ae5d2013e6d8db6834c0b81e28145998cd113700,709,Grype,uses,deb,Scan image,Weakened,severity-cutoff: critical,
+istio-ecosystem/authservice,.github/workflows/scan.yaml,e8a47195da19fe7fc67a76902f2c22035d473e56,248,Grype,uses,scan,anchore/scan-action@v7,Unknown,fail-build is an expression,
+wanghaisheng/easy-uploader,.github/workflows/anchore.yml,01a1fdffc305188406f9d48f1ee2fcbf7b293161,387,Grype,uses,Anchore-Build-Scan,Run the Anchore Grype scan action,Weakened,severity-cutoff: critical,
+rad-security/kbom,.github/workflows/build.yml,ff5e0f20aa8577cdfd12288383201679777b7605,331,Grype,uses,build,Grype scan,Blocking,fail-build: true,
+onekey-sec/unblob,.github/workflows/CI.yml,dd68b81c03ab838ba175ed3f5d0187e51baaa583,2674,Grype,uses,build-image,Docker container vulnerability scan,Advisory,fail-build: false,
+opentracing-contrib/nginx-opentracing,.github/workflows/docker.yml,b5a62a3d149c43b79ea1a49a954019faf0c109de,512,Grype,uses,build-docker,Scan SBOM,Advisory,fail-build: false,
+mattermost/mattermost-cloud,.github/workflows/release.yml,7c18e9db2d615764b53d76cbbbaf53fa569860f2,79,Grype,uses,release,Scan docker security :test,Unenforceable,release/tag push only: cannot stop a merge,
+mattermost/mattermost-cloud,.github/workflows/release.yml,7c18e9db2d615764b53d76cbbbaf53fa569860f2,79,Grype,uses,release,Scan docker security :tag,Unenforceable,release/tag push only: cannot stop a merge,
+mihai-dinculescu/tapo,.github/workflows/tapo-rs.yml,8aab1554b19bbde86e324eafe761f8dac16ac5e2,885,Grype,uses,scan,Scan image,Weakened,"fail-build default true, but only-fixed: true",yes
+mattermost/mattermost-operator,.github/workflows/ci.yml,70425df4d937f2db47677324a9f14c5e223d378f,143,Grype,uses,build,ci/scan-docker-security,Advisory,step continue-on-error: true,
+mattermost/mattermost-operator,.github/workflows/ci.yml,70425df4d937f2db47677324a9f14c5e223d378f,143,Grype,uses,build-fips,ci/scan-docker-security-fips,Advisory,step continue-on-error: true,
+taosdata/taos-connector-rust,.github/workflows/sbom.yml,679da85d07785ac20c94316cc747e771e9dc3386,40,Grype,uses,sbom,Scan SBOM,Blocking,"fail-build not set (default true since v3, cutoff medium)",yes
+mendhak/docker-http-https-echo,.github/workflows/build.yml,184fd2ab87a9dfbac4d25f1260f6028df855aead,797,Grype,uses,build,Scan the image,Advisory,fail-build: false,
+Ortus-Solutions/docker-commandbox,.github/workflows/scans.yml,819e92bbb5a8152f0858950149144c8ba1ffc4d5,68,Grype,uses,scan,Scan generated packages,Advisory,fail-build: false,
+zakirkun/guardian-cli,.github/workflows/ci.yml,51864a81f484e2826dccd2f60fd181a040585962,1953,Gitleaks,uses,secret-scan,Gitleaks,Blocking,fails on detected leaks,yes
+omnilabs-ai/OmniRouter,.github/workflows/ci.yml,b0a8fce9f90690d477db882de4366773357ded16,171,Gitleaks,run,secrets,Scan the full history with gitleaks,Blocking,fails on detected leaks,yes
+Aspegio/nelson,.github/workflows/ci.yml,6a0eaaab289266df5df9a18782f1eeb883f7e7a2,427,Gitleaks,uses,secret-scan,gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c,Blocking,fails on detected leaks,yes
+yshmarov/moneygun,.github/workflows/ci.yml,8b90c1df2786ee8a06b174d712783401e7a3f063,253,Gitleaks,uses,lint,Scan for leaked secrets,Blocking,fails on detected leaks,yes
+ozkancirak/Ration,.github/workflows/ci.yml,3b3a6c5f78d37d4dc194626a3330e5a456afcbc9,115,Gitleaks,uses,secret-scan,Scan repository for secrets,Blocking,fails on detected leaks,yes
+satayutata/geniemax-core,.github/workflows/ci.yml,476550124c9e3fa08de40dbc99b11db4bd3186eb,158,Gitleaks,uses,secret-scan,gitleaks/gitleaks-action@v2,Blocking,fails on detected leaks,yes
+Yourdaylight/stock_datasource,.github/workflows/ci.yml,3d4dbd2ff3d2858e3b68b1f4a97d66184cf37205,198,Gitleaks,uses,security-scan,Gitleaks scan,Advisory,step continue-on-error: true,
+namannn04/veronica,.github/workflows/ci.yml,08d833374d1585c098143efdcf437f3f2b38d2f4,1367,Gitleaks,uses,hygiene,gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0,Blocking,fails on detected leaks,yes
+oktaydbk54/vibeclip,.github/workflows/ci.yml,da540824a336b92b251a2ae7251598dee6a76b17,73,Gitleaks,uses,secrets-scan,Scan for committed secrets,Blocking,fails on detected leaks,yes
+takeokunn/nixos-configuration,.github/workflows/ci.yml,9bb984ab17abc9655f50500f20c565f05868eb31,74,Gitleaks,uses,gitleaks,Run gitleaks,Blocking,fails on detected leaks,yes
+jjmrocha/beast,.github/workflows/ci.yml,6419d1bf52c9f0202772ed9f401c111e84bcefe3,11,Gitleaks,uses,secrets,Run gitleaks,Blocking,fails on detected leaks,yes
+PassKit/passkit-node-quickstart,.github/workflows/ci.yml,e480460e62d39f004fe5a856771f576e7ffc7b39,16,Gitleaks,uses,secrets,Run Gitleaks,Blocking,fails on detected leaks,yes
+BaseAdresseNationale/mes-adresses,.github/workflows/ci.yml,7172eda0394ce8b7f54cd959e31363fb18f32fd7,12,Gitleaks,uses,gitleaks-scan,gitleaks/gitleaks-action@v2,Blocking,fails on detected leaks,yes
+BaseAdresseNationale/mes-adresses,.github/workflows/ci.yml,7172eda0394ce8b7f54cd959e31363fb18f32fd7,12,Sonar,uses,sonarcloud,SonarCloud Scan,Advisory,step continue-on-error: true,
+aws-games/cloud-game-development-toolkit,.github/workflows/checkov.yml,f2a3335e080dd512550dd8d1bd5135a4aad7ae7b,109,Checkov,uses,scan,Checkov GitHub Action,Blocking,no soft_fail,yes
+stakater/application,.github/workflows/ci.yaml,ae946c240a3a5ee6d3833de532123c43fa235645,398,Checkov,uses,checkov,Run Checkov,Blocking,no soft_fail,
+govuk-one-login/authentication-api,.github/workflows/checkov.yml,76b6ca973a0da33160a9fd8dd6619b333f2016ce,19,Checkov,uses,scan,Checkov GitHub Action,Advisory,soft_fail: true,
+govuk-one-login/authentication-api,.github/workflows/checkov.yml,76b6ca973a0da33160a9fd8dd6619b333f2016ce,19,Checkov,uses,scan-orch,Checkov GitHub Action,Blocking,no soft_fail,yes
+govuk-one-login/authentication-api,.github/workflows/checkov.yml,76b6ca973a0da33160a9fd8dd6619b333f2016ce,19,Checkov,uses,scan-api-sam,Checkov GitHub Action,Advisory,soft_fail: true,
+Alfresco/alfresco-helm-charts,.github/workflows/checkov.yml,e26717d0a324242bbc7fa45544a1fe57c1a21dd7,11,Checkov,uses,scan,Run checkov,Blocking,no soft_fail,yes
+MarioDeFelipe/sap-datasphere-mcp,.github/workflows/checkov.yml,587811443b0344839a8bdb579887c611ea42b8d9,53,Checkov,uses,scan,Checkov GitHub Action,Blocking,no soft_fail,yes
+chicks-net/megamap,.github/workflows/checkov.yml,d0ed82ddac6119aa45cc816685144100516308b4,37,Checkov,uses,checkov-scan,Checkov GitHub Action,Blocking,no soft_fail,yes
+DSACMS/iv-cbv-payroll,.github/workflows/ci-infra.yml,461ae3d061d9b120dad7dbaf034ff6b6dc2e23ef,28,Checkov,uses,check-compliance-with-checkov,Run Checkov check,Blocking,no soft_fail,yes
+wulfland/AccelerateDevOps,.github/workflows/checkov.yml,a25f2b889aebc3090a2db4ab6faadcc5b563d528,45,Checkov,uses,check_repo,Checkov GitHub Action,Unenforceable,only runs on workflow_dispatch,
+runatlantis/terraform-gce-atlantis,.github/workflows/ci.yaml,4bf5ad9d0a76bff0b32790aabaccaf03532ab759,38,Checkov,uses,ci,bridgecrewio/checkov-action@v12,Weakened,checks skipped,
+betagouv/anssi-nis2,.github/workflows/checkov.yml,fde3f6583334ae72300a8fc94a45745c1b53f867,29,Checkov,uses,scan,Checkov GitHub Action,Blocking,no soft_fail,yes
+jouve/charts,.github/workflows/lint.yaml,882658e74c4a0ef197defa058e91f8a3837e0314,37,Checkov,uses,checkov,Checkov GitHub Action,Blocking,no soft_fail,yes
+jouve/charts,.github/workflows/lint.yaml,882658e74c4a0ef197defa058e91f8a3837e0314,37,Trivy,uses,trivy,Run Trivy vulnerability scanner in fs mode,Unknown,exit-code not set here but a trivy config file is used,
+RAMKUMARMN/hub_infra,.github/workflows/ci.yml,ba511d62fabf2282cbe89a516bfed61a1fb6a29c,34,Checkov,uses,terraform-validation,Run Checkov Security Scan,Blocking,no soft_fail,yes
+finos/htc-grid,.github/workflows/iac_scan.yaml,b496f2f3598226c2600f364ab782212885835f2b,67,Trivy,uses,trivy,Run trivy in fs mode and generate report,Unknown,exit-code not set here but a trivy config file is used,
+finos/htc-grid,.github/workflows/iac_scan.yaml,b496f2f3598226c2600f364ab782212885835f2b,67,Checkov,uses,checkov,Run checkov and generate report,Blocking,no soft_fail,yes
+HariSekhon/GitHub-Actions,.github/workflows/checkov.yaml,2ac6ef2eac7145ff4a7dee1b69ee67627fde052c,90,Checkov,uses,checkov,Checkov,Advisory,soft_fail: true,
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,Semgrep,uses,sast,Run Semgrep,Blocking,semgrep ci / --error,yes
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,Trivy,uses,container,Run Trivy blocking vulnerability gate,Weakened,ignore-unfixed: true,
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,Trivy,uses,container,Generate all-severity Trivy SARIF,Advisory,exit-code: 0,
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,Checkov,uses,iac,Run Checkov on Terraform,Weakened,checks skipped,
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,Checkov,uses,iac,Run Checkov on Docker Compose,Advisory,step continue-on-error: true,
+grcengineering/gigachad-grc,.github/workflows/security.yml,e61e39b64a779e3ba931aba40d3bb00458e1324d,172,CodeQL,uses,codeql,Perform CodeQL Analysis,Unknown,"enforced by repository rules, not the YAML",
+andylockran/spectral-aws-apigateway-ruleset,.github/workflows/node.js.yml,a853582631e2be0a3ee6dbfa261617f096c32acc,20,Checkov,uses,security-check,Checkov GitHub Action,Blocking,no soft_fail,yes
+auth0/express-openid-connect,.github/workflows/snyk.yml,b9a1dfa2874a73720ce2c37f629794a91daf2842,520,Snyk,uses,check,snyk/actions/node@9adf32b1121593767fc3c057af55b55db032dc04,Blocking,snyk fails on issues,yes
+IntelLabs/kAFL,.github/workflows/CI.yml,b939b03ddd5734216c23de406f13fe6a35bf0a35,824,Snyk,uses,docker-image,Run Snyk to check Docker image for vulnerabilities,Advisory,step continue-on-error: true,
+vasylenko/bear-notes-mcp,.github/workflows/ci.yml,be87b37ab4bfc870e61251adfa5c50f879c8a7e9,206,Snyk,uses,security,Run Snyk SAST,Blocking,snyk fails on issues,yes
+wiremock/wiremock-docker,.github/workflows/ci.yml,ab4a95aa606924d49c7cbfa0d51dc17b300714b3,240,Snyk,uses,docker-build,Run Snyk to check Docker image for vulnerabilities,Weakened,--severity-threshold=high,
+ffalcinelli/pydivert,.github/workflows/snyk.yml,445e5fc53cdc2c64bebf493d4a41586ad24a703a,253,Snyk,run,snyk,Snyk Security Scan (CI Gate),Advisory,failure suppressed in run command,
+snyk/snyk-images,.github/workflows/rc.yml,5bad16a388cd1fb5a102949d133ca83a7a705a4e,67,Snyk,uses,build,Run Snyk to check Docker image for vulnerabilities,Advisory,step continue-on-error: true,
+bobanetwork/boba_legacy,.github/workflows/snyk.yml,328f3f55202c88a6bd94e31c71571a4c1ed1a0d2,60,Snyk,uses,security,Node - Run Snyk to check for vulnerabilities,Advisory,step continue-on-error: true,
+cvs-health/langfair,.github/workflows/ci.yaml,2438ced6fedea9fda6fe0e40ee831fe16bffa349,263,Semgrep,run,semgrep,step1,Advisory,step continue-on-error: true,
+Tight-Line/ballast,.github/workflows/snyk.yml,e85f22b1ad09cea130a47677090a5573da762690,234,Snyk,uses,snyk,Run Snyk to check for vulnerabilities,Weakened,--severity-threshold=high,
+regseb/castkodi,.github/workflows/ci.yml,c6f9fc8cb693850e88c8d706f22cda92bc939435,137,CodeQL,uses,analyze,Perform CodeQL Analysis,Unknown,"enforced by repository rules, not the YAML",
+regseb/castkodi,.github/workflows/ci.yml,c6f9fc8cb693850e88c8d706f22cda92bc939435,137,Snyk,uses,analyze,Run Snyk to check for vulnerabilities,Advisory,step continue-on-error: true,
+ypcrts/fqdn,.github/workflows/snyk.yml,df16ddc6ea0f9ce2670314faccdda521d25402e8,38,Snyk,run,snyk,Test for vulnerabilities,Blocking,snyk fails on issues,yes
+configcat/php-sdk,.github/workflows/snyk.yml,c0ee43e0750b9bb4d1af3ec2c742716439d6a722,22,Snyk,uses,snyk,Run Snyk to check for vulnerabilities,Blocking,snyk fails on issues,yes
+nautobot/helm-charts,.github/workflows/ci.yaml,5be1c4022c0af5c1c72db337f87c7bff1ed6eb4b,31,Snyk,uses,snyk-security-check,Run Snyk to check template files for security issues,Advisory,step continue-on-error: true,
+stefanoamorelli/estonia-ai-kit,.github/workflows/ci.yml,241878cd3a6e15e685dce5c8d8f156e16bbc19ed,82,Snyk,uses,security,Run Snyk security test,Advisory,step continue-on-error: true,
+adrian-d-hidalgo/nestjs-mcp-server,.github/workflows/ci.yml,0d08bd0cdbcbc31d1d84782c4dd30ae2c0c6dd97,40,CodeQL,uses,security,Perform CodeQL Analysis,Unknown,"enforced by repository rules, not the YAML",
+adrian-d-hidalgo/nestjs-mcp-server,.github/workflows/ci.yml,0d08bd0cdbcbc31d1d84782c4dd30ae2c0c6dd97,40,Snyk,uses,security,Run Snyk to check for vulnerabilities,Weakened,--severity-threshold=high,
+adrian-d-hidalgo/nestjs-mcp-server,.github/workflows/ci.yml,0d08bd0cdbcbc31d1d84782c4dd30ae2c0c6dd97,40,Snyk,uses,security,Run Snyk code analysis,Blocking,snyk fails on issues,yes
+scrrlt/safe-tag,.github/workflows/ci.yml,e2807bce378b93e8e5a307e8bc6e689431acdb7f,10,Snyk,uses,security,Run Snyk to check for vulnerabilities,Advisory,step continue-on-error: true,
+cloudflare/cloudflare-blog,.github/workflows/semgrep.yml,725a86fd134e86df621b86fc89b5eee7119908e7,1225,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+AcademySoftwareFoundation/rez,.github/workflows/semgrep.yml,d839b626795cccbdfcd92722cfa2f5f34d3b963a,1103,Semgrep,run,semgrep,Semgrep scan,Blocking,semgrep ci / --error,yes
+stochasticai/xTuring,.github/workflows/semgrep.yml,d0452417949ec9f6195f719221696713460b7d95,2681,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+ORCID/ORCID-Source,.github/workflows/sast.yml,9581029aea2447a6ffd9639bcf11f9c2c284bb4a,632,Semgrep,run,sast,Extract zip and run Semgrep,Blocking,semgrep ci / --error,yes
+zalando/skipper,.github/workflows/pr.yaml,5b0dbd8e367c02ff1ce071ccef1f9aee75f617bb,3336,Semgrep,run,semgrep,step2,Blocking,semgrep ci / --error,yes
+onflow/cadence,.github/workflows/ci.yml,7608ab9871d62be378ff360a5fe43a3949ffe63f,544,Semgrep,run,semgrep,semgrep ci,Blocking,semgrep ci / --error,yes
+crypto-org-chain/chain-main,.github/workflows/semgrep.yml,50b5fd591f95ecb1175aed97bcc140a3748260fc,527,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+zalando/gin-oauth2,.github/workflows/pr.yaml,8ed26055b26f27c7828645b8354be04aac5fe045,618,Semgrep,run,semgrep,step2,Blocking,semgrep ci / --error,yes
+cloudflare/cloudflare-python,.github/workflows/semgrep.yml,528eb8e8d494640dceac0db648bb23a0407808fc,523,Semgrep,run,semgrep,step1,Unenforceable,"only runs on schedule,workflow_dispatch",
+cloudflare/trie-hard,.github/workflows/semgrep.yml,a1687fe51410b2df9fc020e1fb0b61c8320a9ed2,620,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+cloudflare/isbgpsafeyet.com,.github/workflows/semgrep.yml,7bd31e09e5e83daf959950e5fc7f0abfac344da4,331,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+frappe/payments,.github/workflows/linter.yml,e6db79b84393893a2460eda630ad3fc04c811fb1,185,Semgrep,run,linter,Run Semgrep rules,Blocking,semgrep ci / --error,yes
+frappe/payments,.github/workflows/linter.yml,e6db79b84393893a2460eda630ad3fc04c811fb1,185,Semgrep,run,linter,Semgrep for Test Correctness,Blocking,semgrep ci / --error,yes
+replit/codemirror-indentation-markers,.github/workflows/semgrep.yml,f5bb33f819b9861e3b20a34fe0ec04494b456766,93,Semgrep,run,semgrep,step1,Unenforceable,only runs on workflow_dispatch,
+browserstack/api,.github/workflows/Semgrep.yml,16bfceb5a64e84301d984924de548f9394d4c7dc,119,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+ORCID/orcid-model,.github/workflows/sast.yml,b26346384836dac7a2a7911f6e02d3f7bf9dc9ec,101,Semgrep,run,sast,Extract zip and run Semgrep,Blocking,semgrep ci / --error,yes
+buildswithpaul/Frappe_Assistant_Core,.github/workflows/linter.yml,635f7d304776aeb45358964329f0e852cbcb899e,342,Semgrep,run,linter,Run Semgrep rules,Blocking,semgrep ci / --error,yes
+buildswithpaul/Frappe_Assistant_Core,.github/workflows/linter.yml,635f7d304776aeb45358964329f0e852cbcb899e,342,Semgrep,run,linter,Run Marketplace Semgrep rules,Advisory,semgrep scan without --error,
+cloudflare/stream-react,.github/workflows/semgrep.yml,933b1b23d00d7945e960c998788f036ca606ce9f,197,Semgrep,run,semgrep,step1,Blocking,semgrep ci / --error,yes
+CastagnaIT/plugin.video.netflix,.github/workflows/ci.yml,7accc24cfbf2bf798c037996119e08e6334d64cb,2046,Sonar,uses,tests,Analyze with SonarCloud,Advisory,step continue-on-error: true,
+santoshshinde2012/node-boilerplate,.github/workflows/ci.yml,8b7554ea3276a1c028a266e6d1f473e29de737ce,464,Sonar,uses,CI,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+cosmos/ics23,.github/workflows/go.yml,787aaf9287086f1b6277b342705bdae46eda146b,129,Sonar,uses,analysis,sonarcloud,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+techexpertspro/portal-ascepa,.github/workflows/ci.yml,43679662da44b025a577ce0c8a5f423d37b5bde8,62,Sonar,uses,test,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+matsuyoshi30/harbor,.github/workflows/ci.yml,a32ed6a39b1ba27a88f2b5650c3e4c01c50748b8,183,Sonar,uses,sonarCloudTrigger,SonarCloudScan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+0x0pointer/Agent-smith,.github/workflows/ci.yml,6400b2a91404382556595d3b9dbbc57408c651c3,161,Sonar,uses,test,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+emilsvennesson/script.module.inputstreamhelper,.github/workflows/ci.yml,a9784622b61a7dfe8f9713d1673f8efd67ca7c4a,153,Sonar,uses,tests,Analyze with SonarCloud,Advisory,step continue-on-error: true,
+synthesized-io/fairlens,.github/workflows/ci.yml,6b864ecdb96446397d3f761fcdc3dbbfc008f03b,94,Sonar,uses,checks,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+add-ons/plugin.video.vrt.nu,.github/workflows/ci.yml,8778429a5044f690657a4ae50235a2c668ba7a8e,127,Sonar,uses,tests,Analyze with SonarCloud,Advisory,step continue-on-error: true,
+growingio/gio-design,.github/workflows/ci.yml,8e7d1820f76e17a7d08df5b45988637c2612bd0c,52,Sonar,uses,sonar,Upload reports to SonarCloud,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+dlt/pg_glimpse,.github/workflows/ci.yml,e29437f003f513d895c724c6fbe418b9b9565398,89,Sonar,uses,sonarqube,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+christianbirchler-org/sdc-scissor,.github/workflows/ci.yml,3781a0ce77a941f4de0e0ef871f410d8b3e05043,26,Sonar,uses,ci,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+cam-inc/MxTransporter,.github/workflows/ci.yml,2bb792f2ac1274317a29b1dec6962c34624d83ce,37,Sonar,uses,test,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+surveysolutions/surveysolutions,.github/workflows/ci.yml,0fcd93ef7f4673002c81d2647892b081966d2f54,104,Sonar,uses,code-analysis-js,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+Sunagatov/Iced-Latte-Frontend,.github/workflows/ci.yml,5a2a26c3b1c31196fb702e59ef2ace543dd7d6c2,203,Sonar,uses,build-and-test,SonarCloud analysis,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+mundschenk-at/php-typography,.github/workflows/ci.yml,5c5faf8ccc689ed44f1d7203cdd6093e08533afe,78,Sonar,uses,coverage,SonarCloud Scan,Unknown,quality gate not awaited in YAML (may be enforced by a required check),yes
+percona/percona-docker,.github/workflows/trivy_scan_pmm.yml,5f93db23a79b8a7ac4ad346e7866aadf81a4f4a1,321,Trivy,run,trivy_scan,Run Trivy vulnerability scanner on dev-latest,Blocking,--exit-code non-zero,
+percona/percona-docker,.github/workflows/trivy_scan_pmm.yml,5f93db23a79b8a7ac4ad346e7866aadf81a4f4a1,321,Trivy,run,trivy_scan,Run Trivy vulnerability scanner on dev-latest-el9,Blocking,--exit-code non-zero,
+Azure/secrets-store-csi-driver-provider-azure,.github/workflows/scan-vulns.yaml,d5f7cf5b598c2eede99ad3683de0ba10f7a8736b,465,Trivy,run,scan_vulnerabilities,Download trivy db,Not a gate,SBOM / licence / DB download / report only,
+Azure/secrets-store-csi-driver-provider-azure,.github/workflows/scan-vulns.yaml,d5f7cf5b598c2eede99ad3683de0ba10f7a8736b,465,Trivy,run,scan_vulnerabilities,Run trivy on git repository,Advisory,trivy CLI without --exit-code (default 0),yes
+Azure/secrets-store-csi-driver-provider-azure,.github/workflows/scan-vulns.yaml,d5f7cf5b598c2eede99ad3683de0ba10f7a8736b,465,Trivy,run,scan_vulnerabilities,Run trivy on image,Weakened,--ignore-unfixed,
+gokulapap/Reconator,.github/workflows/ci.yml,db1a87f03776d0e8b003de6a050461d7b6402bf2,444,Trivy,run,docker,Generate image SBOMs,Not a gate,SBOM / licence / DB download / report only,
+gokulapap/Reconator,.github/workflows/ci.yml,db1a87f03776d0e8b003de6a050461d7b6402bf2,444,Trivy,run,docker,Record complete HIGH and CRITICAL image findings,Advisory,trivy CLI without --exit-code (default 0),yes
+gokulapap/Reconator,.github/workflows/ci.yml,db1a87f03776d0e8b003de6a050461d7b6402bf2,444,Trivy,run,docker,Gate on fixable HIGH and CRITICAL OS findings,Weakened,--ignore-unfixed,
+gokulapap/Reconator,.github/workflows/ci.yml,db1a87f03776d0e8b003de6a050461d7b6402bf2,444,Trivy,run,docker,Gate on fixable CRITICAL runtime-library findings,Weakened,blocks on CRITICAL only,
+Azure/azure-workload-identity,.github/workflows/scan-vulns.yaml,6c252b2e978ca9aef4cba4768124cd2e783cc14a,346,Trivy,run,scan_vulnerabilities,Download trivy db,Not a gate,SBOM / licence / DB download / report only,
+Azure/azure-workload-identity,.github/workflows/scan-vulns.yaml,6c252b2e978ca9aef4cba4768124cd2e783cc14a,346,Trivy,run,scan_vulnerabilities,Run trivy on git repository,Advisory,trivy CLI without --exit-code (default 0),yes
+Azure/azure-workload-identity,.github/workflows/scan-vulns.yaml,6c252b2e978ca9aef4cba4768124cd2e783cc14a,346,Trivy,run,scan_vulnerabilities,Run trivy on images,Weakened,--ignore-unfixed,
+kubermatic/kubelb,.github/workflows/release-vuln-scan.yml,d4e12cdf822c644dbddb5e48d8433a3b902e4b16,147,Trivy,run,scan,Install and run Trivy,Weakened,--ignore-unfixed,
+najeed/ai-agent-eval-harness,.github/workflows/security.yml,0626f9c38f530469cafb6bf75e31913baa5abbc7,48,Trivy,run,container-security,Scan Docker image with Trivy,Weakened,--ignore-unfixed,
+kubermatic/kubelb,.github/workflows/release.yml,d4e12cdf822c644dbddb5e48d8433a3b902e4b16,147,Trivy,run,release,Scan images for vulnerabilities,Unenforceable,release/tag push only: cannot stop a merge,
+kubermatic/kubelb,.github/workflows/release.yml,d4e12cdf822c644dbddb5e48d8433a3b902e4b16,147,Trivy,run,release,Scan CLI binary for vulnerabilities,Unenforceable,release/tag push only: cannot stop a merge,
+flomesh-io/fsm,.github/workflows/main.yml,f1b55bd84a78ed19b7a672d2e9672a019b602a0d,77,Trivy,run,image-scan,Scan docker images for vulnerabilities,Weakened,--ignore-unfixed,
+AndrewDryga/emisar,.github/workflows/ci.yml,c2f28ecb37d3fec914b98add3be64bb1c0a76030,472,Trivy,run,portal-image,Scan tested image vulnerabilities,Blocking,--exit-code non-zero,
+AndrewDryga/emisar,.github/workflows/ci.yml,c2f28ecb37d3fec914b98add3be64bb1c0a76030,472,Trivy,run,portal-image,Generate tested image SBOM,Not a gate,SBOM / licence / DB download / report only,
+AndrewDryga/emisar,.github/workflows/ci.yml,c2f28ecb37d3fec914b98add3be64bb1c0a76030,472,Trivy,run,admin-diagnostics,Generate bound Debian and shipped runtime SBOM,Not a gate,SBOM / licence / DB download / report only,
+AndrewDryga/emisar,.github/workflows/ci.yml,c2f28ecb37d3fec914b98add3be64bb1c0a76030,472,Trivy,run,admin-diagnostics,Scan Debian closure and final shipped Go/Python bytes,Blocking,--exit-code non-zero,
+Quad4-Software/MeshChatX,.github/workflows/docker.yml,4dc714df775a6c5d12efb20631c874b0930aea04,172,Trivy,run,build,Trivy image scan (amd64),Unenforceable,release/tag push only: cannot stop a merge,
+Tarow/nix-podman-stacks,.github/workflows/trivy.yaml,8db87158a73c7982a4e1bd9a5ee022b2c50f2a2e,204,Trivy,run,trivy-scan,Scan image,Blocking,--exit-code non-zero,
+WyriHaximus/github-action-next-semvers,.github/workflows/ci.yml,1278b1df1ed4f4fcc526e0af650e08e7d60d1537,60,Trivy,run,build-docker-image,step5,Blocking,--exit-code non-zero,
+SeaweedbrainCY/zero-totp,.github/workflows/scheduled_trivy_scan.yml,ec0c5dfec0f86f284f985067ed5f13f8d8c8f1f9,26,Trivy,run,api-docker-security-scan,Scan Docker image,Unenforceable,"only runs on schedule,workflow_dispatch",
+SeaweedbrainCY/zero-totp,.github/workflows/scheduled_trivy_scan.yml,ec0c5dfec0f86f284f985067ed5f13f8d8c8f1f9,26,Trivy,run,frontend-docker-security-scan,Scan Docker image,Unenforceable,"only runs on schedule,workflow_dispatch",
+Shiritai/sanity-gravity,.github/workflows/_build-and-verify.yml,974ecd6194a43382a43dc548b524d7170a20d462,45,Trivy,run,build-and-verify,Security scan the built images,Unknown,reusable workflow: enforcement depends on the caller,
+WyriHaximusNet/docker-php,.github/workflows/ci.yml,061037dadb5e91a8720fccfba7ef1353b548bedb,43,Trivy,run,image-matrix,Generate Combined Image Matrix,Advisory,trivy failure suppressed (|| true / || echo),
+WyriHaximusNet/docker-php,.github/workflows/ci.yml,061037dadb5e91a8720fccfba7ef1353b548bedb,43,Trivy,run,update-trivy-db,step2,Not a gate,SBOM / licence / DB download / report only,
+docdyhr/mcp-wordpress,.github/workflows/docker-modern.yml,a55a45c986e230e11e26f769af96ce509bce4ddd,116,Trivy,run,test-build,🧪 Test Image Structure,Advisory,--exit-code 0,
+PalenaAI/litellm-operator,.github/workflows/scheduled.yml,caf97b88291a9caf732c80b73e9ec7bd6aa10d11,16,CodeQL,uses,codeql,Analyze,Unenforceable,"only runs on schedule,workflow_dispatch",
+PalenaAI/litellm-operator,.github/workflows/scheduled.yml,caf97b88291a9caf732c80b73e9ec7bd6aa10d11,16,Trivy,run,trivy-published,Trivy scan operator image,Unenforceable,"only runs on schedule,workflow_dispatch",
+PalenaAI/litellm-operator,.github/workflows/scheduled.yml,caf97b88291a9caf732c80b73e9ec7bd6aa10d11,16,Trivy,run,trivy-published,Trivy scan bundle image,Unenforceable,"only runs on schedule,workflow_dispatch",
+beautifulplanet/SafePaw,.github/workflows/ci.yml,ab23f861a49a39f681da4bb0cff7d4759de6313f,11,Trivy,run,docker,Scan gateway image,Weakened,blocks on CRITICAL only,
+beautifulplanet/SafePaw,.github/workflows/ci.yml,ab23f861a49a39f681da4bb0cff7d4759de6313f,11,Trivy,run,docker,Scan wizard image,Weakened,blocks on CRITICAL only,
+PalenaAI/litellm-operator,.github/workflows/e2e.yml,caf97b88291a9caf732c80b73e9ec7bd6aa10d11,16,Trivy,run,container-scan,Trivy scan (fail on HIGH/CRITICAL),Weakened,--ignore-unfixed,
+PalenaAI/litellm-operator,.github/workflows/e2e.yml,caf97b88291a9caf732c80b73e9ec7bd6aa10d11,16,Trivy,run,container-scan,Trivy licenses,Not a gate,SBOM / licence / DB download / report only,

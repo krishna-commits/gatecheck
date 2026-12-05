@@ -1,0 +1,2 @@
+on: {pull_request: null, push: {branches: [develop]}}
+jobs: {snyk: {runs-on: x, steps: [{name: Install Snyk CLI, uses: snyk/actions/setup@9adf32b}, {name: Test for vulnerabilities, run: "snyk test --file=requirements.txt"}]}}

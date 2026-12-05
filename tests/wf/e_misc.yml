@@ -13,3 +13,7 @@ jobs:
       - uses: github/codeql-action/analyze@v3
       - uses: snyk/actions/node@master
         with: {args: "--severity-threshold=high"}
+      - uses: anchore/scan-action@v1
+        with: {image-reference: x}
+      - uses: anchore/scan-action@v6
+        with: {image: x}

@@ -1,0 +1,2 @@
+on: {push: {tags: ["v*"]}, workflow_dispatch: {inputs: {x: {type: boolean}}}}
+jobs: {release: {runs-on: x, steps: [{name: Scan CLI, run: "trivy rootfs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \\\n  --format table dist/x\n"}]}}

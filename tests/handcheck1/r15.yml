@@ -1,0 +1,2 @@
+on: {pull_request: {paths: ["**.nix"]}, workflow_dispatch: null}
+jobs: {t: {runs-on: x, steps: [{name: Scan image, run: "set -euo pipefail\ntrivy image --format sarif --output o.sarif \"$IMG\"\ntrivy image --exit-code 1 --severity CRITICAL,HIGH --format table \"$IMG\" | tee -a out.txt\n"}]}}

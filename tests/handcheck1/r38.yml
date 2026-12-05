@@ -1,0 +1,2 @@
+on: {pull_request: null, push: {branches: [main], tags: ["v*"]}}
+jobs: {scan: {runs-on: x, steps: [{name: Scan image, uses: anchore/scan-action@v7, with: {image: x, severity-cutoff: high, only-fixed: true}}]}}

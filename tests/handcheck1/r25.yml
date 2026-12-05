@@ -1,0 +1,2 @@
+on: {push: {tags: ["v*", "addons-v*"]}, workflow_dispatch: {inputs: {x: {type: boolean}}}}
+jobs: {release: {runs-on: x, steps: [{name: Scan images, run: "EXIT_CODE=0\nfor img in a b; do\n  trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \\\n    --format table \"q/${img}\" || EXIT_CODE=1\n  trivy image --exit-code 0 --severity HIGH,CRITICAL --ignore-unfixed \\\n    --format sarif --output \"t.sarif\" \"q/${img}\"\ndone\nexit $EXIT_CODE\n"}]}}

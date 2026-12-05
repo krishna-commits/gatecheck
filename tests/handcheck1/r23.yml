@@ -1,0 +1,2 @@
+on: {workflow_call: {inputs: {a: {type: string}}}}
+jobs: {m: {runs-on: x, steps: [{name: Generate Combined Image Matrix, run: "if [ x ]; then\n  cat l | xargs -I % sh -c 'docker run -t aquasec/trivy:latest --cache-dir /var/lib/trivy image --exit-code 1 --no-progress img >> trivy.output || echo \"%|\"' >> c\n  exit 0\nfi\n"}]}}

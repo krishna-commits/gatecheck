@@ -1,0 +1,2 @@
+on: {pull_request: {branches: ["release/v*"]}}
+jobs: {scan: {runs-on: x, steps: [{name: Install and run Trivy, run: "EXIT_CODE=0\nfor img in a b; do\n  trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed \\\n    --format table \"${img}\" || EXIT_CODE=1\ndone\nexit $EXIT_CODE\n"}]}}

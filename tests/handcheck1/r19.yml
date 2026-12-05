@@ -1,0 +1,2 @@
+on: [push, pull_request]
+jobs: {s: {runs-on: x, steps: [{name: Download trivy db, run: "trivy image \\\n  --download-db-only \\\n  --db-repository=ghcr.io/aquasecurity/trivy-db\n"}, {name: Run trivy on git repository, run: "trivy fs --format table --ignore-unfixed --skip-dirs website --scanners vuln .\n"}]}}

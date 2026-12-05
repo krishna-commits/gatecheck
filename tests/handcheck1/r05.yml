@@ -1,0 +1,2 @@
+on: {pull_request: {branches: [main]}, push: {branches: [main]}}
+jobs: {trivy: {runs-on: x, steps: [{name: fs, uses: aquasecurity/trivy-action@v0.36.0, with: {scan-type: fs, scan-ref: ., trivy-config: trivy.yaml}}]}}

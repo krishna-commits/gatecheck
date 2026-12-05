@@ -1,0 +1,2 @@
+on: {pull_request: {branches: [main]}, push: {branches: [main]}}
+jobs: {b: {runs-on: x, steps: [{name: Fail on fixable HIGH or CRITICAL, uses: anchore/scan-action@27805bf, with: {image: x, fail-build: true, only-fixed: true, severity-cutoff: high}}, {name: Scan (report), uses: anchore/scan-action@27805bf, with: {image: x, fail-build: false, severity-cutoff: negligible}}]}}
