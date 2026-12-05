@@ -35,4 +35,33 @@ python gatecheck.py classify --data data --csv results.csv
 python gatecheck.py classify --local tests/wf --csv /tmp/t.csv
 ```
 
-The 13 sample steps in `tests/wf` cover every class.
+## Pilot results (6 Dec 2026, gatecheck v0.2.0)
+
+117 active workflows from 115 public repositories, 151 scanner steps
+(forks, archived, demo repos and files GitHub never runs are excluded).
+
+| Scanner | Workflows | Has a blocking gate | Can never fail the build |
+|---|---|---|---|
+| Gitleaks | 13 | 12 (92%) | 1 (8%) |
+| Checkov | 16 | 14 (88%) | 2 (12%) |
+| Semgrep | 19 | 16 (84%) | 3 (16%) |
+| Trivy | 25 | 13 (52%) | 9 (36%) |
+| Grype | 17 | 8 (47%) | 8 (47%) |
+| Snyk | 15 | 7 (47%) | 8 (53%) |
+
+Vulnerability scanners (Trivy, Grype, Snyk) never fail the build in 44% of uses (25/57),
+versus 12% (6/48) for secret, code and IaC scanners.
+
+"Has a blocking gate" includes gates limited to fixable or critical findings.
+Release-only scans count as "can never fail the build" for merges. Workflows whose enforcement
+depends on a caller, a config file, repository rules (CodeQL) or a required check (SonarCloud)
+are reported as unclear and not counted in either column.
+
+## Validation
+- Round 1: 39/50 (78%) correct; 6 rule gaps fixed in v0.2.0, with regression tests in `tests/handcheck1/`.
+- Round 2 (fresh sample): in progress.
+
+This is a small pilot; a larger study (2,000+ workflows) is in progress.
+
+
+
