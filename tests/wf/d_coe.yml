@@ -1,0 +1,8 @@
+on: push
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: bridgecrewio/checkov-action@v12
+      - run: semgrep ci || true

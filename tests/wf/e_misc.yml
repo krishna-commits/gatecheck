@@ -1,0 +1,15 @@
+on: [pull_request]
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: bridgecrewio/checkov-action@v12
+        with: {soft_fail: true}
+      - uses: anchore/scan-action@v6
+        with: {fail-build: "${{ inputs.strict }}"}
+      - uses: SonarSource/sonarcloud-github-action@master
+      - uses: SonarSource/sonarcloud-github-action@master
+        with: {args: "-Dsonar.qualitygate.wait=true"}
+      - uses: github/codeql-action/analyze@v3
+      - uses: snyk/actions/node@master
+        with: {args: "--severity-threshold=high"}
